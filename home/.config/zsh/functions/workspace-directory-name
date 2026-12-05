@@ -1,0 +1,37 @@
+#!/bin/zsh
+
+emulate -L zsh
+
+if [[ -z "${_workspace_ghq_root+x}" ]]; then
+  typeset -g _workspace_ghq_root
+  (( ${+commands[ghq]} )) && _workspace_ghq_root="$(ghq root 2>/dev/null)"
+  _workspace_ghq_root="${${${_workspace_ghq_root%%$'\n'*}:-${HOME}/ghq}:A}"
+fi
+
+# Use the common .git directory so linked worktrees keep the main checkout's
+# name. For submodules it points inside the parent repository's .git.
+local repo_root common_dir
+common_dir="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)"
+if [[ -n "${common_dir}" ]]; then
+  if [[ "${common_dir:t}" == ".git" ]]; then
+    repo_root="${common_dir:h}"
+  else
+    repo_root="$(git rev-parse --show-toplevel 2>/dev/null)"
+  fi
+fi
+repo_root="${${repo_root:-$PWD}:A}"
+
+if [[ "${repo_root}" == "${_workspace_ghq_root}"/* ]]; then
+  local parts=("${(@s:/:)${repo_root#${_workspace_ghq_root}/}}")
+  if (( ${#parts} >= 3 )); then
+    REPLY="${parts[2]}/${parts[3]}"
+    return
+  fi
+fi
+
+local cwd="${PWD:A}"
+if [[ "${cwd}" == "${HOME:A}" ]]; then
+  REPLY='~'
+else
+  REPLY="${cwd:t}"
+fi

@@ -1,0 +1,41 @@
+require("agent_navigation")
+
+rex.bind("cmd+p", "client.palette.toggle")
+rex.bind("cmd+enter", "client.window.fullscreen.toggle")
+rex.bind("ctrl+t>r", "client.config.reload")
+rex.bind("ctrl+t>c", "client.close")
+
+rex.bind("ctrl+t>t", "client.tab.new")
+rex.bind("ctrl+t>,", "client.tab.rename")
+rex.bind("ctrl+t>shift+c", "client.tab.close")
+rex.bind("ctrl+t>n", "client.tab.next")
+rex.bind("ctrl+t>p", "client.tab.previous")
+rex.bind("alt+down", "client.tab.next")
+rex.bind("alt+up", "client.tab.previous")
+
+rex.bind("ctrl+t>h", "pane.focus", { direction = "left" })
+rex.bind("ctrl+t>l", "pane.focus", { direction = "right" })
+rex.bind("ctrl+t>j", "pane.focus", { direction = "down" })
+rex.bind("ctrl+t>k", "pane.focus", { direction = "up" })
+rex.bind("ctrl+t>shift+\\", "pane.split", { direction = "right" })
+rex.bind("ctrl+t>-", "pane.split", { direction = "down" })
+rex.bind("ctrl+t>z", "pane.zoom")
+
+rex.bind("ctrl+t>shift+h", "pane.resize", { direction = "left" })
+rex.bind("ctrl+t>shift+l", "pane.resize", { direction = "right" })
+rex.bind("ctrl+t>shift+j", "pane.resize", { direction = "down" })
+rex.bind("ctrl+t>shift+k", "pane.resize", { direction = "up" })
+
+rex.mode("resize", { exclusive = true })
+rex.bind("ctrl+t>shift+r", "client.mode.enter", { name = "resize" })
+rex.bind("resize/h", "pane.resize", { direction = "left" })
+rex.bind("resize/l", "pane.resize", { direction = "right" })
+rex.bind("resize/j", "pane.resize", { direction = "down" })
+rex.bind("resize/k", "pane.resize", { direction = "up" })
+
+rex.bind("ctrl+t>ctrl+t", "pane.send_key", { key = "ctrl+t" })
+rex.bind("cmd+shift+r", "com.superlogical.terminal.reset")
+rex.bind("shift+enter", "com.superlogical.terminal.write", { data = "\n" })
+
+rex.bind("alt+shift+down", "cycle_agent_panes")
+rex.bind("alt+shift+up", "cycle_agent_panes", { previous = true })

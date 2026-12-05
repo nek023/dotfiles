@@ -1,0 +1,7 @@
+{
+  "interface.toolbar.layout": "left",
+  "terminal.advanced_fonts.fallback_fonts": "Noto Sans Mono CJK JP",
+  "terminal.keyboard.option": "right_sends_alt",
+  "terminal.titles.prefer_generated": false,
+  "terminal.typography.font": "Monaspace Neon"
+}

@@ -321,6 +321,20 @@ if [[ "${HERDR_ENV:-}" == 1 ]]; then
   herdr-rename-workspace
 fi
 
+if [[ "${TERM_PROGRAM:-}" == rex && -n "${REX_BLOCK:-}" && -z "${TMUX:-}" && "${HERDR_ENV:-}" != 1 && -t 1 ]]; then
+  rex-set-terminal-title() {
+    local REPLY
+    if [[ "$PWD" != "${_rex_title_pwd-}" ]]; then
+      workspace-directory-name
+      typeset -g _rex_title_pwd="$PWD" _rex_title="${REPLY//[[:cntrl:]]/}"
+    fi
+    printf '\033]2;%s\007' "$_rex_title"
+  }
+
+  # A command can change the title without changing the shell's directory.
+  add-zsh-hook precmd rex-set-terminal-title
+fi
+
 # ------------------------------------------------------------------------------
 # Key bindings
 # ------------------------------------------------------------------------------
