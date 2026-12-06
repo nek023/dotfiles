@@ -1,4 +1,5 @@
 local agent_executables = { claude = true, codex = true }
+local agent_apps = { ["claude-code"] = true, codex = true }
 
 local function is_agent_process(process)
   if not process then return false end
@@ -25,6 +26,22 @@ local function pane_runs_agent(pane)
   end
   for _, ancestor in ipairs(processes.ancestors or {}) do
     if is_agent_process(ancestor) then return true end
+  end
+
+  local foreground = processes.foreground
+  if not foreground or not foreground.pid then return false end
+
+  -- Status can remain after the agent exits, so match it to the current job.
+  local status = rex.call("block.method", {
+    session_id = pane.session_id,
+    block_id = pane.block_id,
+    method = "program_status",
+  })
+  for _, record in ipairs(status and status.records or {}) do
+    if agent_apps[record.effective_app or record.app]
+      and record.owner and record.owner.pid == foreground.pid then
+      return true
+    end
   end
   return false
 end
