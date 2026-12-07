@@ -30,6 +30,10 @@ relink:
 adopt:
 	stow $(STOW_FLAGS) -R --adopt $(STOW_DIR)
 
+.PHONY: rex-config
+rex-config:
+	./scripts/rex-settings.sh import $(if $(filter 1,$(DRY_RUN)),--dry-run)
+
 .PHONY: restore-nvim-plugins
 restore-nvim-plugins:
 	@command -v nvim >/dev/null 2>&1 || exit 0; nvim --headless "+Lazy! restore" +qa

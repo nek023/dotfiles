@@ -22,6 +22,7 @@ fail() {
 setting_specs() {
   cat <<'EOF'
 interface.toolbar.layout - string
+notifications.overview.position notificationPosition string
 themes.light.palette lightThemeID string
 themes.dark.palette darkThemeID string
 themes.light.extended_palette lightUsesExtendedThemePalette boolean
@@ -86,6 +87,7 @@ collect_settings() {
     jq -cn --arg key "$action" --arg value "$value" --arg stored "$stored_type" --arg kind "$kind" '
       {key: $key, value: (
         if $stored == "string" and $kind == "number" then $value | tonumber
+        elif $stored == "string" and $key == "notifications.overview.position" then $value | gsub("-"; "_")
         elif $stored == "string" and $key == "terminal.keyboard.option" then
           {
             automatic: "automatic",

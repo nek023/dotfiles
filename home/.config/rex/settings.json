@@ -1,5 +1,6 @@
 {
   "interface.toolbar.layout": "left",
+  "notifications.overview.position": "top_right",
   "terminal.advanced_fonts.fallback_fonts": "Noto Sans Mono CJK JP",
   "terminal.keyboard.option": "right_sends_alt",
   "terminal.titles.prefer_generated": false,
