@@ -1,4 +1,7 @@
+require("pane_links")
+
 rex.bind("cmd+p", "client.palette.toggle")
+rex.bind("cmd+u", "open_pane_link")
 rex.bind("cmd+enter", "client.window.fullscreen.toggle")
 rex.bind("ctrl+t>r", "client.config.reload")
 rex.bind("ctrl+t>c", "client.close")
