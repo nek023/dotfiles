@@ -1,5 +1,3 @@
-require("agent_navigation")
-
 rex.bind("cmd+p", "client.palette.toggle")
 rex.bind("cmd+enter", "client.window.fullscreen.toggle")
 rex.bind("ctrl+t>r", "client.config.reload")
@@ -42,6 +40,3 @@ rex.bind("cmd+-", "client.setting.terminal.typography.size", { decrease = 1 })
 rex.bind("ctrl+t>ctrl+t", "pane.send_key", { key = "ctrl+t" })
 rex.bind("cmd+shift+r", "com.superlogical.terminal.reset")
 rex.bind("shift+enter", "com.superlogical.terminal.write", { data = "\n" })
-
-rex.bind("alt+shift+down", "cycle_agent_panes")
-rex.bind("alt+shift+up", "cycle_agent_panes", { previous = true })
