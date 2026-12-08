@@ -56,6 +56,17 @@
       "formatter": "prettier"
     }
   },
+  "lsp": {
+    "terraform-ls": {
+      "binary": {
+        "path": "/usr/bin/env",
+        "arguments": ["terraform-ls", "serve"],
+        "env": {
+          "MISE_AUTO_INSTALL": "false"
+        }
+      }
+    }
+  },
   "project_panel": {
     "auto_fold_dirs": false,
     "dock": "left"
