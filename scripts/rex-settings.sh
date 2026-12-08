@@ -21,6 +21,8 @@ fail() {
 
 setting_specs() {
   cat <<'EOF'
+interface.active_panes.active_border showsActivePaneBorder boolean
+interface.active_panes.active_border_color activePaneBorderColor string
 interface.toolbar.layout - string
 notifications.overview.position notificationPosition string
 themes.light.palette lightThemeID string

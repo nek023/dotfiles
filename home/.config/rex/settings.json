@@ -1,4 +1,6 @@
 {
+  "interface.active_panes.active_border": true,
+  "interface.active_panes.active_border_color": "blue",
   "interface.toolbar.layout": "left",
   "notifications.overview.position": "top_right",
   "terminal.advanced_fonts.fallback_fonts": "Noto Sans Mono CJK JP",
