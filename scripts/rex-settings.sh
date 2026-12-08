@@ -42,6 +42,7 @@ terminal.colors.palette terminalUseThemePalette boolean
 terminal.cursor.style terminalCursorStyle string
 terminal.cursor.force terminalCursorStyleForced boolean
 terminal.scrolling.smooth terminalSmoothScrolling boolean
+terminal.selection.copy_on_select terminalCopyOnSelect boolean
 terminal.selection.corners terminalSelectionRoundedCorners boolean
 terminal.titles.prefer_generated prefersGeneratedTitles boolean
 EOF

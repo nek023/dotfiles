@@ -5,6 +5,7 @@
   "notifications.overview.position": "top_right",
   "terminal.advanced_fonts.fallback_fonts": "Noto Sans Mono CJK JP",
   "terminal.keyboard.option": "right_sends_alt",
+  "terminal.selection.copy_on_select": true,
   "terminal.titles.prefer_generated": false,
   "terminal.typography.font": "Monaspace Neon"
 }
