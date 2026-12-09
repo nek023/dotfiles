@@ -53,6 +53,12 @@ abbr cc="claude"
 abbr ccc="claude --continue"
 abbr ccr="claude --resume"
 
+abbr cx="codex"
+abbr cxc="codex resume --last"
+abbr cxr="codex resume"
+
+abbr agc="agy --continue"
+
 abbr h="herdr"
 abbr hr="herdr --remote"
 abbr hstop="herdr server stop"
